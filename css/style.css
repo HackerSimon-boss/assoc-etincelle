@@ -1,0 +1,596 @@
+/*Variables CSS pour le thème et le polices */
+:root {
+    --couleur-principale: rgb(45, 62, 84);
+    --couleur-principale-foncee: rgb(30, 45, 61);
+    --couleur-principale-claire: rgb(61, 82, 104);
+    --couleur-accent: rgb(0, 201, 167);
+    --couleur-accent-foncee: rgb(0, 158, 133);
+
+    /* on prefère mettre le thème clair par défaut */
+    --fond-principal: rgb(242, 244, 247);
+    --fond-carte: rgb(255, 255, 255);
+    --fond-nav: rgb(45, 62, 84);
+    --fond-banniere: rgb(45, 62, 84);
+    --couleur-texte: rgb(26, 37, 53);
+    --couleur-texte-discret: rgb(90, 106, 126);
+    --couleur-texte-nav: rgb(255, 255, 255);
+    --couleur-bordure: rgb(212, 220, 232);
+    --couleur-survol: rgb(232, 237, 244);
+    --couleur-titre: rgb(45, 62, 84);
+    --ombre: 0 4px 16px rgba(45, 62, 84, 0.12);
+
+    --famille-police: 'Trebuchet MS', Tahoma, Geneva, sans-serif;
+}
+
+
+/* ic c'est le Thème sombre */
+body.theme-sombre {
+    --fond-principal: rgb(17, 25, 35);
+    --fond-carte: rgb(25, 34, 49);
+    --fond-nav: rgb(13, 21, 32);
+    --fond-banniere: rgb(13, 21, 32);
+    --couleur-texte: rgb(232, 238, 245);
+    --couleur-texte-discret: rgb(138, 157, 181);
+    --couleur-texte-nav: rgb(255, 255, 255);
+    --couleur-bordure: rgb(37, 51, 69);
+    --couleur-survol: rgb(30, 45, 61);
+    --couleur-titre: rgb(0, 201, 167);
+    --ombre: 0 4px 16px rgba(0, 201, 167, 0.12);
+}
+
+/* voici nos différente polices */
+body.font-moderne {
+    --famille-police: 'Trebuchet MS', Tahoma, Geneva, sans-serif;
+}
+
+body.font-classique {
+    --famille-police: Georgia, 'Times New Roman', Times, serif;
+}
+
+body.font-retro {
+    --famille-police: 'Courier New', Courier, monospace;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--famille-police);
+    background-color: var(--fond-principal);
+    color: var(--couleur-texte);
+}
+
+a {
+    text-decoration: none;
+    color: var(--couleur-titre);
+}
+
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--couleur-texte);
+    margin-bottom: 10px;
+}
+
+
+
+p {
+    line-height: 1.6;
+    color: var(--couleur-texte-discret);
+    margin-bottom: 10px;
+}
+
+
+/* propriété du navbar horizontale */
+ul.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--fond-nav);
+    border-bottom: 3px solid var(--couleur-principale);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar-vertical-mode ul.navbar {
+
+    position: fixed;
+    top: 0;
+    overflow-y: auto;
+    left: 0;
+    border-bottom: none;
+    width: 200px;
+    height: 100vh;
+    border-right: 3px solid var(--couleur-principale);
+    overflow-x: hidden;
+}
+
+ul.navbar li {
+    display: inline;
+    float: left;
+}
+
+.navbar-vertical-mode ul.navbar li {
+    display: block;
+    float: none;
+}
+
+ul.navbar li.navbar-brand {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+ul.navbar li a {
+    display: block;
+    color: var(--couleur-texte-nav);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar-vertical-mode ul.navbar li a {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+ul.navbar li a:hover {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale) !important;
+}
+
+li.active a {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-principale) !important;
+}
+
+li.right {
+    float: right !important;
+}
+
+.navbar-vertical-mode ul.navbar li.right {
+    float: none !important;
+}
+
+
+
+#content {
+    margin-top: 50px;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.navbar-vertical-mode #content {
+    margin-top: 0;
+    margin-left: 200px;
+}
+
+/* ça c'est pour nos Bannière */
+.banner {
+    background-color: rgb(45, 62, 84);
+    display: flex;
+    justify-content: center;
+    position: relative;
+    left: 10%;
+    width: 80%;
+    border-bottom: 3px solid var(--couleur-accent);
+    padding: 22px 32px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    align-items: center;
+}
+
+.banner h1 {
+    font-size: 19px;
+    color: rgb(255, 255, 255);
+    letter-spacing: 0.3px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.banner h1 span {
+    color: var(--couleur-accent);
+}
+
+.banner p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.banner-btn-secondary {
+    flex-shrink: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    padding: 7px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--famille-police);
+}
+
+.banner-btn-secondary:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+
+
+/* ici on fait le style des cards - comme en TD04 */
+.row {
+    display: flex;
+    justify-content: center;
+}
+
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.column {
+    float: left;
+}
+
+.col-30 {
+    width: 29%;
+}
+
+.col-50 {
+    width: 44%;
+}
+
+.col-25 {
+    width: 25%;
+}
+
+
+
+/* Cards - TD04 */
+.card {
+    box-shadow: var(--ombre);
+    overflow: hidden;
+    border-radius: 10px;
+     /* border: 2px solid var(--couleur-accent); */
+    text-align: center;
+    width: 95%;
+    margin: 10px auto;
+    background-color: var(--fond-carte);
+    border: 1px solid var(--couleur-bordure);
+
+}
+
+.card-img {
+    height: 140px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: solid 1px var(--couleur-principale);
+}
+
+
+.container {
+    padding: 12px 16px 16px 16px;
+}
+
+.container h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--couleur-texte);
+}
+
+.container p {
+
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--couleur-texte-discret);
+    line-height: 1.5;
+
+}
+
+.avatar {
+    border-radius: 50%;
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    display: block;
+    border: 3px solid var(--couleur-principale-claire);
+    margin: 15px auto;
+}
+
+.subtitle {
+    color: var(--couleur-accent-foncee);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+/* on personnalise les Boutons comme en  TD04 */
+.button {
+    padding: 12px 28px;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin: 4px 2px;
+    cursor: pointer;
+    font-family: var(--famille-police);
+}
+
+
+.primary {
+    color: white;
+    background-color: var(--couleur-principale);
+}
+
+.primary:hover {
+    background-color: var(--couleur-principale-foncee);
+}
+
+.secondary {
+    color: var(--couleur-principale);
+    background-color: transparent;
+    border: 1px solid var(--couleur-principale);
+}
+
+.secondary:hover {
+    background-color: var(--couleur-survol);
+}
+
+/* Onglets - TD06 */
+.tab {
+    border-bottom: 2px solid var(--couleur-bordure);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.tab .tablinks {
+    outline: none;
+    cursor: pointer;
+    padding: 12px 20px;
+    background-color: transparent;
+    border: none;
+    font-size: 15px;
+    font-family: var(--famille-police);
+    border-bottom: 3px solid transparent;
+    color: var(--couleur-texte-discret);
+}
+
+.tab .tablinks:hover {
+    color: var(--couleur-accent-foncee);
+}
+
+
+.tab .tablinks.active {
+    color: var(--couleur-titre);
+    border-bottom: 3px solid var(--couleur-accent);
+    font-weight: bold;
+    background-color: rgba(0, 201, 167, 0.12);
+    border-radius: 4px 4px 0 0;
+}
+
+/* on fait les formulaires comme en  TD03 */
+.form-section {
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: var(--fond-carte);
+    box-shadow: var(--ombre);
+    border: 1px solid var(--couleur-bordure);
+    text-align: left;
+}
+
+.mylabel {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--couleur-texte);
+}
+
+.myinput {
+    border-radius: 5px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    color: var(--couleur-texte);
+    width: 100%;
+    border: 1px solid var(--couleur-bordure);
+    cursor: text;
+    background-color: var(--fond-principal);
+    font-size: 14px;
+    font-family: var(--famille-police);
+}
+
+.myinput:focus {
+    outline: none;
+    border-color: var(--couleur-principale);
+}
+
+
+select.myinput {
+    cursor: pointer;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+
+/* on fait le bouton du panneau pour personnalisation */
+#btn-panneau {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+    background-color: var(--couleur-principale);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+}
+
+#btn-panneau:hover {
+    background-color: var(--couleur-accent);
+}
+
+#panneau-perso {
+    display: none;
+    position: fixed;
+    background-color: var(--fond-carte);
+    bottom: 90px;
+    border: 1px solid var(--couleur-bordure);
+    right: 30px;
+    border-radius: 10px;
+    padding: 20px;
+    z-index: 2392;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    min-width: 220px;
+}
+
+#panneau-perso h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--couleur-principale);
+}
+
+.group-propriete {
+    margin-bottom: 14px;
+}
+
+.group-propriete label {
+    font-size: 12px;
+    color: var(--couleur-texte-discret);
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.bouton-propriete {
+    background-color: var(--fond-principal);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 4px;
+    color: var(--couleur-texte);
+    padding: 5px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    font-family: var(--famille-police);
+}
+
+.bouton-propriete:hover {
+    background-color: var(--couleur-survol);
+    border-color: var(--couleur-principale);
+}
+
+.panel-btn-active {
+    background-color: var(--couleur-principale) !important;
+    border-color: var(--couleur-principale) !important;
+    color: white !important;
+}
+
+
+/* on personnalise specialement notre div histoire */
+.histoire-bloc {
+    margin: 0 auto 30px auto;
+    background-color: var(--fond-carte);
+    max-width: 700px;
+    border: 1px solid var(--couleur-bordure);
+    box-shadow: var(--ombre);
+    padding: 28px 36px;
+    border-left: 4px solid var(--couleur-accent);
+    border-radius: 0 12px 12px 0;
+}
+
+.histoire-bloc p {
+    margin-bottom: 14px;
+    color: var(--couleur-texte);
+    line-height: 1.75;
+}
+
+
+.section-title {
+    font-size: 24px;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    width: 30%;
+    color: var(--couleur-titre);
+    text-align: center;
+    position: relative;
+    left: 35%;
+    border-bottom: 2px solid var(--couleur-accent);
+    margin-top: 30px;
+}
+
+.section-subtitle {
+    color: var(--couleur-texte-discret);
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 29px;
+    color: var(--couleur-titre);
+}
+
+/* on personnalise le pied de chauqe page */
+footer {
+    background-color: var(--fond-nav);
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 3px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+footer a {
+    color: var(--couleur-accent);
+}
+
+.info-box {
+    background-color: var(--fond-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-left: 4px solid var(--couleur-accent);
+    border-radius: 0 8px 8px 0;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    width: 95%;
+}
+
+.info-box p {
+    margin: 0;
+    color: var(--couleur-texte);
+}

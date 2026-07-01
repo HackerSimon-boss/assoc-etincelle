@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>À propos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <ul class="navbar" id="navbar">
+        <li class="navbar-brand"><a href="accueil.html">✨ Étincelle</a></li>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="membres.html">Membres</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="right active"><a href="infos.html">À propos</a></li>
+    </ul>
+
+    <div id="content">
+
+        <!-- Bannière de présentation (comme en TD05) -->
+        <div class="banner">
+            <div class="banner-text">
+                <h1>À propos d'Étincelle</h1>
+                <p>nous avons créer cette association car personne ne devrait échouer sauf s'il manque d'aide.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Notre histoire</h2>
+
+        <div class="histoire-bloc">
+            <p>
+                <strong>Étincelle</strong> est née en septembre 2022 parce qu'on a remarqué que des étudiant abandonne la licence
+                juste parce qu'il ne sont pas soutenue.
+                ainsi Simon Tchoupé, decide de créer cette association.
+            </p>
+            <p>
+                Il cree cette association pour que ce qui ont du temps puissent donc aider ceux qui en ont besoin. 
+                
+            </p>
+            <p>
+                Aujourd'hui Étincelle compte beaucoup de tuteurs,
+                des annales, et organise des événements.
+                Nous avons deja aider plein d'étudiant.
+            </p>
+        </div>
+
+        <h2 class="section-title">Nos valeurs</h2>
+
+        <div class="row">
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/solidarite.jpg" alt="Solidarité">
+                    <div class="container">
+                        <h4>Solidarité</h4>
+                        <p>un proverbe dit que l'union fait la force. alors on s'unit pour être plus fort</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/inclusion1.jpg" alt="Inclusion">
+                    <div class="container">
+                        <h4>Inclusion</h4>
+                        <p>l'accès à notre association est simple et ouvert à tout le monde.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/bienvaillance.jpg" alt="Bienveillance">
+                    <div class="container">
+                        <h4>Bienveillance</h4>
+                        <p>il y a pas de question bête. donc nous repondons à toutes les questions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <h2 class="section-title">suivez nous</h2>
+
+        <div class="row">
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/adresse.jpg" alt="Adresse">
+                    <div class="container">
+                        <h4>Adresse</h4>
+                        <p>Université de Lorraine<br>
+                           Campus IDMC<br>
+                           Nancy, 54000</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/permanences.jpg" alt="Horaires">
+                    <div class="container">
+                        <h4>Permanences</h4>
+                        <p>
+                            <strong>Lundi :</strong> 12h – 14h<br>
+                            <strong>Mercredi :</strong> 17h – 19h<br>
+                            <strong>Vendredi :</strong> 12h – 14h<br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/suivre.jpg" alt="Contact">
+                    <div class="container">
+                        <h4>Nous suivre</h4>
+                        <p>
+                            tiktok.com/etincelle.nancy<br>
+                            instagram.com/etincelle.nancy<br>
+                            youtube.com/etincelle.nancy
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Étincelle · Association étudiante</p>
+        <p><a href="contact.html">Nous contacter</a> · <a href="infos.html">Informations</a></p>
+    </footer>
+
+    <!-- Le panneau pour personnaliser -->
+    <button id="btn-panneau" onclick="togglePanneau()" title="Personnaliser">⚙️</button>
+    <div id="panneau-perso">
+        <h3>⚙️ PERSONNALISATION</h3>
+        <div class="group-propriete">
+            <label>Thème</label>
+            <button id="btn-theme-clair"  class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','clair')">Clair</button>
+            <button id="btn-theme-sombre" class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','sombre')">Sombre</button>
+        </div>
+        <div class="group-propriete">
+            <label>Police</label>
+            <button id="btn-font-moderne"   class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','moderne')">Moderne</button>
+            <button id="btn-font-classique" class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','classique')">Classique</button>
+            <button id="btn-font-retro"     class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','retro')">Rétro</button>
+        </div>
+        <div class="group-propriete">
+            <label>Navigation</label>
+            <button id="btn-nav-horizontal" class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','horizontal')">Horizontale</button>
+            <button id="btn-nav-vertical"   class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','vertical')">Verticale</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/main.js"></script>
+
+</body>
+
+</html>

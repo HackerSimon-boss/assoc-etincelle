@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <ul class="navbar" id="navbar">
+        <li class="navbar-brand"><a href="accueil.html">✨ Étincelle</a></li>
+        <li class="active"><a href="accueil.html">Accueil</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="membres.html">Membres</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="right"><a href="infos.html">À propos</a></li>
+    </ul>
+
+    <div id="content">
+
+        <!-- Bannière principale -->
+        <div class="banner">
+            <div class="banner-text">
+                <h1>✨ <span>Étincelle</span> — On allume, tu brilles.</h1>
+                <p>Association de solidarité étudiante · Tutorat, annales, événements et bien plus encore.</p>
+                <button class="banner-btn-secondary" onclick="naviguer('contact.html')">Adhérer</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">La vie de l'asso</h2>
+        <p class="section-subtitle text-center">voici nos nouvelles activités et prochains événements</p>
+
+        <!-- Onglets (comme en TD06/TD07) -->
+        <div class="tab">
+            <!-- Le premier onglet a la classe "active" par défaut -->
+            <button class="tablinks active" onclick="changeTab(event, 'actualites')">
+                 Actualités
+            </button>
+            <button class="tablinks" onclick="changeTab(event, 'evenements')">
+                 Prochains événements
+            </button>
+        </div>
+
+        <div id="hometab">
+            <div class="row">
+                <div class="column col-30">
+                    <div class="card">
+                        <img class="card-img" src="images/tutorat.jpg" alt="tutorat intensif">
+                        <div class="container">
+                            <h4>Semaine du tutorat intensif</h4>
+                            <p class="subtitle">  Avril 2025</p>
+                            <p>40h de soutien en maths, stats et info avant les partiels. 120 étudiants aidés !</p>
+                            <button class="button primary" onclick="naviguer('evenements.html')">En savoir plus</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="column col-30">
+                    <div class="card">
+                        <img class="card-img" src="images/integration.jpg" alt="Soirée d'intégration">
+                        <div class="container">
+                            <h4>Soirée intégration 1ère année</h4>
+                            <p class="subtitle">  Mars 2025</p>
+                            <p>200 étudiants réunis pour la grande soirée d'accueil. Quiz, karaoké et rencontres.</p>
+                            <button class="button primary" onclick="naviguer('evenements.html')">En savoir plus</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="column col-30">
+                    <div class="card">
+                        <img class="card-img" src="images/conference.jpg" alt="Conférence après la licence">
+                        <div class="container">
+                            <h4>Conférence "Après la licence"</h4>
+                            <p class="subtitle">  Janvier 2025</p>
+                            <p>Des professionnels ont partager des conseils sur les débouchés après la licence.</p>
+                            <button class="button primary" onclick="naviguer('services.html')">En savoir plus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         
+
+        <!-- Nos services phares -->
+        <div class="row mt-20">
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/permanences.jpg" alt="tutorat par pairs">
+                    <div class="container">
+                        <h4>Tutorat par les pairs</h4>
+                        <p>Des étudiants avancés t'accompagnent en maths, info, éco et plus. Et gratuitement </p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/fiche_revision.jpg" alt="Annale en ligne">
+                    <div class="container">
+                        <h4>Annales & fiches</h4>
+                        <p>Accès à notre base de 500+ annales et fiches de révision rédigées par des étudiants pour des étudiants.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/evenement.jpg" alt="Événements & soirées">
+                    <div class="container">
+                        <h4>Événements & soirées</h4>
+                        <p>Soirées d'intégration, escape games, forums métiers, nuits de révisions... </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notre footer -->
+    <footer>
+        <p>@2026 Étincelle · Association étudiante</p>
+        <p><a href="contact.html">Nous contacter</a> · <a href="infos.html">Informations</a></p>
+    </footer>
+
+    <!-- Le panneau pour personnaliser qui fonctionne grâce à l'URL -->
+    <button id="btn-panneau" onclick="togglePanneau()" title="Personnaliser l'affichage">⚙️</button>
+
+    <div id="panneau-perso">
+        <h3>⚙️ PERSONNALISATION</h3>
+
+        <!-- Choix du thème -->
+        <div class="group-propriete">
+            <label>Thème</label>
+            <button id="btn-theme-clair"  class="bouton-propriete panel-btn-theme"
+                onclick="changerPersonnalisation('theme', 'clair')">
+                Clair
+            </button>
+            <button id="btn-theme-sombre" class="bouton-propriete panel-btn-theme"
+                onclick="changerPersonnalisation('theme', 'sombre')">
+                Sombre
+            </button>
+        </div>
+
+        <!-- Choix de la police -->
+        <div class="group-propriete">
+            <label>Police</label>
+            <button id="btn-font-moderne"   class="bouton-propriete panel-btn-font"
+                onclick="changerPersonnalisation('font', 'moderne')">
+                Moderne
+            </button>
+            <button id="btn-font-classique" class="bouton-propriete panel-btn-font"
+                onclick="changerPersonnalisation('font', 'classique')">
+                Classique
+            </button>
+            <button id="btn-font-retro"     class="bouton-propriete panel-btn-font"
+                onclick="changerPersonnalisation('font', 'retro')">
+                Rétro
+            </button>
+        </div>
+
+        <!-- Choix de la position de la navbar -->
+        <div class="group-propriete">
+            <label>Navigation</label>
+            <button id="btn-nav-horizontal" class="bouton-propriete panel-btn-nav"
+                onclick="changerPersonnalisation('nav', 'horizontal')">
+                Horizontale
+            </button>
+            <button id="btn-nav-vertical"   class="bouton-propriete panel-btn-nav"
+                onclick="changerPersonnalisation('nav', 'vertical')">
+                Verticale
+            </button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/main.js"></script>
+    <script type="text/javascript" src="js/accueil.js"></script>
+
+</body>
+
+</html>

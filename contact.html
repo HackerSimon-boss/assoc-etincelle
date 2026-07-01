@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Contact</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <ul class="navbar" id="navbar">
+        <li class="navbar-brand"><a href="accueil.html">✨ Étincelle</a></li>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="evenements.html">Événements</a></li>
+        <li><a href="membres.html">Membres</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="active"><a href="contact.html">Contact</a></li>
+        <li class="right"><a href="infos.html">À propos</a></li>
+    </ul>
+
+    <div id="content">
+
+        <div class="page-header">
+            <h1>Contactez-nous</h1>
+            <p class="section-subtitle">vous pouvez nous contacter à travers ce formulaire</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Formulaire de contact (TD03) -->
+            <div class="column col-50">
+                <div class="form-section">
+                    <h2 style="margin-bottom: 20px; color: var(--couleur-principale);">
+                        Formulaire de contact
+                    </h2>
+
+                    <form action="#" method="GET" id="form-contact">
+
+                        <label class="mylabel" for="nom">Nom complet</label>
+                        <input class="myinput" type="text" id="nom" name="nom" value="" placeholder="Ex : lorrent">
+                        <br>
+
+                        <label class="mylabel" for="email">Adresse e-mail</label>
+                        <input class="myinput" type="email" id="email" name="email" value="" placeholder="lorrent@gmail.com">
+                        <br>
+
+                        <label class="mylabel" for="sujet">Sujet</label>
+                        <select class="myinput clickable" id="sujet" name="sujet">
+                            <option value="">--Choisissez un sujet--</option>
+                            <option value="adhesion">Adhésion à l'association</option>
+                            <option value="tutorat">Demande de tutorat</option>
+                            <option value="devenir-tuteur">Devenir tuteur bénévole</option>
+                            <option value="evenement">Inscription à un événement</option>
+                            <option value="annale">Déposer une annale</option>
+                            <option value="partenariat">Partenariat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                        <br>
+
+                        <label class="mylabel" for="message">Votre message</label>
+                        <textarea class="myinput" id="message" name="message" rows="8" placeholder="entrer votre message..."></textarea>
+                        <br>
+
+                        <label class="mylabel" for="telephone">Téléphone (optionnel)</label>
+                        <input class="myinput" type="tel" id="telephone" name="telephone" value="" placeholder="06 13 25 82 45">
+                        <br>
+
+                        <!-- Boutons (comme en TD03) -->
+                        <input class="button primary clickable" type="submit" value="Envoyer le message">
+                        <input class="button clickable" type="reset" value="Effacer">
+
+                    </form>
+
+                    <!-- ce message est afficher quand l'utilisateur envoie le formulaire -->
+                    <div id="message-confirmation" style="display:none;">
+                        <div class="info-box" style="margin-top: 20px;">
+                            <p><strong>Message envoyé !</strong> On te répond dans les 48h. ✨</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <footer>
+        <p>© 2026 Étincelle · Association étudiante</p>
+        <p><a href="infos.html">Informations</a></p>
+    </footer>
+
+    <!-- Le panneau pour personnaliser -->
+    <button id="btn-panneau" onclick="togglePanneau()" title="Personnaliser">⚙️</button>
+    <div id="panneau-perso">
+        <h3>⚙️ PERSONNALISATION</h3>
+        <div class="group-propriete">
+            <label>Thème</label>
+            <button id="btn-theme-clair"  class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','clair')">Clair</button>
+            <button id="btn-theme-sombre" class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','sombre')">Sombre</button>
+        </div>
+        <div class="group-propriete">
+            <label>Police</label>
+            <button id="btn-font-moderne"   class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','moderne')">Moderne</button>
+            <button id="btn-font-classique" class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','classique')">Classique</button>
+            <button id="btn-font-retro"     class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','retro')">Rétro</button>
+        </div>
+        <div class="group-propriete">
+            <label>Navigation</label>
+            <button id="btn-nav-horizontal" class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','horizontal')">Horizontale</button>
+            <button id="btn-nav-vertical"   class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','vertical')">Verticale</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/main.js"></script>
+
+</body>
+</html>

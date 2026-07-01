@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Événements</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <ul class="navbar" id="navbar">
+        <li class="navbar-brand"><a href="accueil.html">✨ Étincelle</a></li>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li class="active"><a href="evenements.html">Événements</a></li>
+        <li><a href="membres.html">Membres</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="right"><a href="infos.html">À propos</a></li>
+    </ul>
+
+    <div id="content">
+
+        <div class="page-header">
+            <h1>Événements</h1>
+            <p class="section-subtitle">Nous organisons plein d"évènements pour rendre l'année agreable.</p>
+        </div>
+
+        <h2 class="section-title">À venir</h2>
+
+        <div class="row">
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/soiree.jpg" alt="Soirée de fin d'année">
+                    <div class="container">
+                        <h4>Soirée de fin d'année</h4>
+                        <p class="subtitle">  20 Juin 2025 · 21h</p>
+                        <p>Nous organisons une grande fête pour la fin d'année. remercions les tuteurs qui nous ont aidé.</p>
+                        <button class="button primary clickable" onclick="naviguer('contact.html')">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/forum.jpg" alt="Forum des métiers">
+                    <div class="container">
+                        <h4>Forum des métiers</h4>
+                        <p class="subtitle">  22 Mai 2025 · 17h</p>
+                        <p>des anciens étudiants de la fac reviennent parler de leur parcours. il seront libre au question.</p>
+                        <button class="button primary clickable" onclick="naviguer('contact.html')">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/cv.jpg" alt="Atelier CV">
+                    <div class="container">
+                        <h4>Atelier CV</h4>
+                        <p class="subtitle">  Chaque début de mois · 16h</p>
+                        <p>vous aurez la possibilité de faire corriger votre CV par des professionnels.</p>
+                        <button class="button primary clickable" onclick="naviguer('contact.html')">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         
+        <h2 class="section-title">Événements passés</h2>
+
+        <div class="row">
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/tutorat.jpg" alt="tutorat intensif">
+                    <div class="container">
+                        <h4>Semaine du tutorat intensif</h4>
+                        <p class="subtitle">  Avril 2025</p>
+                        <p>nous avons fait 40h de soutien concentrées sur une semaine. Maths, stats et info.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/integration.jpg" alt="Soirée d'intégration">
+                    <div class="container">
+                        <h4>Soirée intégration 1ère année</h4>
+                        <p class="subtitle">  Mars 2025</p>
+                        <p>nous avons organiser une grande soirée pour acceuillir les nouveaux L1.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column col-30">
+                <div class="card">
+                    <img class="card-img" src="images/conference.jpg" alt="Conférence après la licence">
+                    <div class="container">
+                        <h4>Conférence "Après la licence"</h4>
+                        <p class="subtitle">  Janvier 2025</p>
+                        <p>Des professionnels ont partager des conseils sur les débouchés après la licence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Étincelle · Association étudiante</p>
+        <p><a href="contact.html">Nous contacter</a> · <a href="infos.html">Informations</a></p>
+    </footer>
+
+    <!-- Le panneau pour personnaliser -->
+    <button id="btn-panneau" onclick="togglePanneau()" title="Personnaliser">⚙️</button>
+    <div id="panneau-perso">
+        <h3>⚙️ PERSONNALISATION</h3>
+        <div class="group-propriete">
+            <label>Thème</label>
+            <button id="btn-theme-clair"  class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','clair')">Clair</button>
+            <button id="btn-theme-sombre" class="bouton-propriete panel-btn-theme" onclick="changerPersonnalisation('theme','sombre')">Sombre</button>
+        </div>
+        <div class="group-propriete">
+            <label>Police</label>
+            <button id="btn-font-moderne"   class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','moderne')">Moderne</button>
+            <button id="btn-font-classique" class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','classique')">Classique</button>
+            <button id="btn-font-retro"     class="bouton-propriete panel-btn-font" onclick="changerPersonnalisation('font','retro')">Rétro</button>
+        </div>
+        <div class="group-propriete">
+            <label>Navigation</label>
+            <button id="btn-nav-horizontal" class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','horizontal')">Horizontale</button>
+            <button id="btn-nav-vertical"   class="bouton-propriete panel-btn-nav" onclick="changerPersonnalisation('nav','vertical')">Verticale</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/main.js"></script>
+
+</body>
+</html>
